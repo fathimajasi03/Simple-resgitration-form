@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Registration Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  form {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 320px;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+  input[type="text"], 
+  input[type="email"], 
+  input[type="password"], 
+  input[type="tel"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .gender-options {
+    margin-top: 5px;
+  }
+  .gender-options input {
+    margin-right: 5px;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background-color: #3a86ff;
+    color: white;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #2657bf;
+  }
+  .error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<form id="registrationForm" novalidate>
+  <label for="name">Name:</label>
+  <input type="text" id="name" name="name" required />
+  <div id="nameError" class="error"></div>
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" required />
+  <div id="emailError" class="error"></div>
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password" required />
+  <div id="passwordError" class="error"></div>
+
+  <label for="phone">Phone Number:</label>
+  <input type="tel" id="phone" name="phone" required />
+  <div id="phoneError" class="error"></div>
+
+  <label>Gender:</label>
+  <div class="gender-options">
+    <input type="radio" id="male" name="gender" value="male" />
+    <label for="male" style="display:inline;">Male</label>
+    <input type="radio" id="female" name="gender" value="female" />
+    <label for="female" style="display:inline;">Female</label>
+    <input type="radio" id="other" name="gender" value="other" />
+    <label for="other" style="display:inline;">Other</label>
+  </div>
+  <div id="genderError" class="error"></div>
+
+  <button type="submit">Register</button>
+</form>
+
+<script>
+  const form = document.getElementById('registrationForm');
+
+  function validateEmail(email) {
+    // Basic email regex validation
+    const re = /^[^s@]+@[^s@]+.[^s@]+$/;
+    return re.test(email);
+  }
+
+  function validatePassword(password) {
+    // Password strength: min 8 chars, at least one letter and one number
+    const re = /^(?=.*[A-Za-z])(?=.*d)[A-Za-zd]{8,}$/;
+    return re.test(password);
+  }
+
+  function validatePhone(phone) {
+    // Simple validation for 10 digits
+    const re = /^d{10}$/;
+    return re.test(phone);
+  }
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    let isValid = true;
+
+    // Clear previous errors
+    document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+    // Validate name
+    const name = form.name.value.trim();
+    if (!name) {
+      document.getElementById('nameError').textContent = 'Name is required.';
+      isValid = false;
+    }
+
+    // Validate email
+    const email = form.email.value.trim();
+    if (!email) {
+      document.getElementById('emailError').textContent = 'Email is required.';
+      isValid = false;
+    } else if (!validateEmail(email)) {
+      document.getElementById('emailError').textContent = 'Invalid email format.';
+      isValid = false;
+    }
+
+    // Validate password
+    const password = form.password.value;
+    if (!password) {
+      document.getElementById('passwordError').textContent = 'Password is required.';
+      isValid = false;
+    } else if (!validatePassword(password)) {
+      document.getElementById('passwordError').textContent = 'Password must be at least 8 characters long and include at least one letter and one number.';
+      isValid = false;
+    }
+
+    // Validate phone number
+    const phone = form.phone.value.trim();
+    if (!phone) {
+      document.getElementById('phoneError').textContent = 'Phone number is required.';
+      isValid = false;
+    } else if (!validatePhone(phone)) {
+      document.getElementById('phoneError').textContent = 'Phone number must be 10 digits.';
+      isValid = false;
+    }
+
+    // Validate gender
+    const gender = form.gender.value;
+    if (!gender) {
+      document.getElementById('genderError').textContent = 'Please select your gender.';
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert('Registration successful!');
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
